@@ -1,0 +1,374 @@
+{
+  "config": {
+    "sample_sizes": [
+      250,
+      1000,
+      4000
+    ],
+    "rounds": [
+      1,
+      2,
+      3
+    ],
+    "master_key": "0x12345678",
+    "seed": 42
+  },
+  "top_sbox_entries": {
+    "ddt": [
+      {
+        "dx": 11,
+        "dy": 2,
+        "count": 8,
+        "probability": 0.5
+      },
+      {
+        "dx": 2,
+        "dy": 5,
+        "count": 6,
+        "probability": 0.375
+      },
+      {
+        "dx": 4,
+        "dy": 6,
+        "count": 6,
+        "probability": 0.375
+      },
+      {
+        "dx": 10,
+        "dy": 8,
+        "count": 6,
+        "probability": 0.375
+      },
+      {
+        "dx": 12,
+        "dy": 13,
+        "count": 6,
+        "probability": 0.375
+      }
+    ],
+    "lat": [
+      {
+        "alpha": 1,
+        "beta": 7,
+        "bias_count": 6,
+        "abs_bias_count": 6,
+        "bias": 0.375,
+        "abs_bias": 0.375,
+        "match_probability": 0.875
+      },
+      {
+        "alpha": 2,
+        "beta": 14,
+        "bias_count": -6,
+        "abs_bias_count": 6,
+        "bias": -0.375,
+        "abs_bias": 0.375,
+        "match_probability": 0.125
+      },
+      {
+        "alpha": 3,
+        "beta": 9,
+        "bias_count": -6,
+        "abs_bias_count": 6,
+        "bias": -0.375,
+        "abs_bias": 0.375,
+        "match_probability": 0.125
+      },
+      {
+        "alpha": 8,
+        "beta": 15,
+        "bias_count": -6,
+        "abs_bias_count": 6,
+        "bias": -0.375,
+        "abs_bias": 0.375,
+        "match_probability": 0.125
+      },
+      {
+        "alpha": 4,
+        "beta": 5,
+        "bias_count": -4,
+        "abs_bias_count": 4,
+        "bias": -0.25,
+        "abs_bias": 0.25,
+        "match_probability": 0.25
+      }
+    ]
+  },
+  "differential_evaluations": [
+    {
+      "rounds": 1,
+      "delta_in": "0xb",
+      "delta_out": "0x2",
+      "active_sboxes": 1,
+      "theoretical_probability": 0.5,
+      "samples": [
+        {
+          "num_pairs": 250,
+          "matches": 132,
+          "expected_matches": 125.0,
+          "empirical_frequency": 0.528,
+          "theoretical_probability": 0.5,
+          "abs_error": 0.028000000000000025,
+          "std_error": 0.03162277660168379
+        },
+        {
+          "num_pairs": 1000,
+          "matches": 480,
+          "expected_matches": 500.0,
+          "empirical_frequency": 0.48,
+          "theoretical_probability": 0.5,
+          "abs_error": 0.020000000000000018,
+          "std_error": 0.015811388300841896
+        },
+        {
+          "num_pairs": 4000,
+          "matches": 1980,
+          "expected_matches": 2000.0,
+          "empirical_frequency": 0.495,
+          "theoretical_probability": 0.5,
+          "abs_error": 0.0050000000000000044,
+          "std_error": 0.007905694150420948
+        }
+      ]
+    },
+    {
+      "rounds": 2,
+      "delta_in": "0xb0",
+      "delta_out": "0x50",
+      "active_sboxes": 2,
+      "theoretical_probability": 0.1875,
+      "samples": [
+        {
+          "num_pairs": 250,
+          "matches": 38,
+          "expected_matches": 46.875,
+          "empirical_frequency": 0.152,
+          "theoretical_probability": 0.1875,
+          "abs_error": 0.035500000000000004,
+          "std_error": 0.024685522072664372
+        },
+        {
+          "num_pairs": 1000,
+          "matches": 179,
+          "expected_matches": 187.5,
+          "empirical_frequency": 0.179,
+          "theoretical_probability": 0.1875,
+          "abs_error": 0.008500000000000008,
+          "std_error": 0.012342761036332186
+        },
+        {
+          "num_pairs": 4000,
+          "matches": 756,
+          "expected_matches": 750.0,
+          "empirical_frequency": 0.189,
+          "theoretical_probability": 0.1875,
+          "abs_error": 0.0015000000000000013,
+          "std_error": 0.006171380518166093
+        }
+      ]
+    },
+    {
+      "rounds": 3,
+      "delta_in": "0xb0",
+      "delta_out": "0x505",
+      "active_sboxes": 4,
+      "theoretical_probability": 0.0263671875,
+      "samples": [
+        {
+          "num_pairs": 250,
+          "matches": 5,
+          "expected_matches": 6.591796875,
+          "empirical_frequency": 0.02,
+          "theoretical_probability": 0.0263671875,
+          "abs_error": 0.0063671875,
+          "std_error": 0.010133500663312723
+        },
+        {
+          "num_pairs": 1000,
+          "matches": 20,
+          "expected_matches": 26.3671875,
+          "empirical_frequency": 0.02,
+          "theoretical_probability": 0.0263671875,
+          "abs_error": 0.0063671875,
+          "std_error": 0.005066750331656361
+        },
+        {
+          "num_pairs": 4000,
+          "matches": 89,
+          "expected_matches": 105.46875,
+          "empirical_frequency": 0.02225,
+          "theoretical_probability": 0.0263671875,
+          "abs_error": 0.004117187500000001,
+          "std_error": 0.0025333751658281807
+        }
+      ]
+    }
+  ],
+  "linear_evaluations": [
+    {
+      "rounds": 1,
+      "alpha_in": "0x1",
+      "beta_out": "0x7",
+      "active_sboxes": 1,
+      "key_parity": 1,
+      "theoretical_abs_bias": 0.375,
+      "theoretical_signed_bias": -0.375,
+      "theoretical_match_frequency": 0.125,
+      "samples": [
+        {
+          "num_pairs": 250,
+          "matches": 36,
+          "expected_matches": 31.25,
+          "empirical_match_frequency": 0.144,
+          "theoretical_match_frequency": 0.125,
+          "empirical_signed_bias": -0.356,
+          "theoretical_signed_bias": -0.375,
+          "empirical_abs_bias": 0.356,
+          "theoretical_abs_bias": 0.375,
+          "abs_frequency_error": 0.01899999999999999,
+          "abs_bias_error": 0.019000000000000017,
+          "std_error": 0.02091650066335189
+        },
+        {
+          "num_pairs": 1000,
+          "matches": 125,
+          "expected_matches": 125.0,
+          "empirical_match_frequency": 0.125,
+          "theoretical_match_frequency": 0.125,
+          "empirical_signed_bias": -0.375,
+          "theoretical_signed_bias": -0.375,
+          "empirical_abs_bias": 0.375,
+          "theoretical_abs_bias": 0.375,
+          "abs_frequency_error": 0.0,
+          "abs_bias_error": 0.0,
+          "std_error": 0.010458250331675944
+        },
+        {
+          "num_pairs": 4000,
+          "matches": 544,
+          "expected_matches": 500.0,
+          "empirical_match_frequency": 0.136,
+          "theoretical_match_frequency": 0.125,
+          "empirical_signed_bias": -0.364,
+          "theoretical_signed_bias": -0.375,
+          "empirical_abs_bias": 0.364,
+          "theoretical_abs_bias": 0.375,
+          "abs_frequency_error": 0.01100000000000001,
+          "abs_bias_error": 0.01100000000000001,
+          "std_error": 0.005229125165837972
+        }
+      ]
+    },
+    {
+      "rounds": 2,
+      "alpha_in": "0x3",
+      "beta_out": "0x7007",
+      "active_sboxes": 3,
+      "key_parity": 1,
+      "theoretical_abs_bias": 0.2109375,
+      "theoretical_signed_bias": 0.2109375,
+      "theoretical_match_frequency": 0.7109375,
+      "samples": [
+        {
+          "num_pairs": 250,
+          "matches": 174,
+          "expected_matches": 177.734375,
+          "empirical_match_frequency": 0.696,
+          "theoretical_match_frequency": 0.7109375,
+          "empirical_signed_bias": 0.19599999999999995,
+          "theoretical_signed_bias": 0.2109375,
+          "empirical_abs_bias": 0.19599999999999995,
+          "theoretical_abs_bias": 0.2109375,
+          "abs_frequency_error": 0.014937500000000048,
+          "abs_bias_error": 0.014937500000000048,
+          "std_error": 0.0286709170480297
+        },
+        {
+          "num_pairs": 1000,
+          "matches": 709,
+          "expected_matches": 710.9375,
+          "empirical_match_frequency": 0.709,
+          "theoretical_match_frequency": 0.7109375,
+          "empirical_signed_bias": 0.20899999999999996,
+          "theoretical_signed_bias": 0.2109375,
+          "empirical_abs_bias": 0.20899999999999996,
+          "theoretical_abs_bias": 0.2109375,
+          "abs_frequency_error": 0.0019375000000000364,
+          "abs_bias_error": 0.0019375000000000364,
+          "std_error": 0.01433545852401485
+        },
+        {
+          "num_pairs": 4000,
+          "matches": 2843,
+          "expected_matches": 2843.75,
+          "empirical_match_frequency": 0.71075,
+          "theoretical_match_frequency": 0.7109375,
+          "empirical_signed_bias": 0.21075,
+          "theoretical_signed_bias": 0.2109375,
+          "empirical_abs_bias": 0.21075,
+          "theoretical_abs_bias": 0.2109375,
+          "abs_frequency_error": 0.0001875000000000071,
+          "abs_bias_error": 0.0001875000000000071,
+          "std_error": 0.007167729262007425
+        }
+      ]
+    },
+    {
+      "rounds": 3,
+      "alpha_in": "0x9",
+      "beta_out": "0xfff",
+      "active_sboxes": 5,
+      "key_parity": 0,
+      "theoretical_abs_bias": 0.0791015625,
+      "theoretical_signed_bias": 0.0791015625,
+      "theoretical_match_frequency": 0.5791015625,
+      "samples": [
+        {
+          "num_pairs": 250,
+          "matches": 143,
+          "expected_matches": 144.775390625,
+          "empirical_match_frequency": 0.572,
+          "theoretical_match_frequency": 0.5791015625,
+          "empirical_signed_bias": 0.07199999999999995,
+          "theoretical_signed_bias": 0.0791015625,
+          "empirical_abs_bias": 0.07199999999999995,
+          "theoretical_abs_bias": 0.0791015625,
+          "abs_frequency_error": 0.007101562500000047,
+          "abs_bias_error": 0.007101562500000047,
+          "std_error": 0.031224537966801597
+        },
+        {
+          "num_pairs": 1000,
+          "matches": 580,
+          "expected_matches": 579.1015625,
+          "empirical_match_frequency": 0.58,
+          "theoretical_match_frequency": 0.5791015625,
+          "empirical_signed_bias": 0.07999999999999996,
+          "theoretical_signed_bias": 0.0791015625,
+          "empirical_abs_bias": 0.07999999999999996,
+          "theoretical_abs_bias": 0.0791015625,
+          "abs_frequency_error": 0.00089843749999996,
+          "abs_bias_error": 0.00089843749999996,
+          "std_error": 0.015612268983400799
+        },
+        {
+          "num_pairs": 4000,
+          "matches": 2338,
+          "expected_matches": 2316.40625,
+          "empirical_match_frequency": 0.5845,
+          "theoretical_match_frequency": 0.5791015625,
+          "empirical_signed_bias": 0.08450000000000002,
+          "theoretical_signed_bias": 0.0791015625,
+          "empirical_abs_bias": 0.08450000000000002,
+          "theoretical_abs_bias": 0.0791015625,
+          "abs_frequency_error": 0.0053984375000000195,
+          "abs_bias_error": 0.0053984375000000195,
+          "std_error": 0.007806134491700399
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "total_seconds": 0.5345179999999345
+  }
+}
