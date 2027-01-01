@@ -1,0 +1,178 @@
+{
+  "before": {
+    "passed": false,
+    "vulnerability_count": 4,
+    "config": {
+      "rounds": 4,
+      "sbox": [
+        14,
+        4,
+        13,
+        1,
+        2,
+        15,
+        11,
+        8,
+        3,
+        10,
+        6,
+        12,
+        5,
+        9,
+        0,
+        7
+      ],
+      "perm": [
+        0,
+        4,
+        8,
+        12,
+        1,
+        5,
+        9,
+        13,
+        2,
+        6,
+        10,
+        14,
+        3,
+        7,
+        11,
+        15
+      ]
+    },
+    "metrics": {
+      "is_bijective": true,
+      "max_ddt_count": 8,
+      "max_ddt_probability": 0.5,
+      "max_lat_bias_count": 6,
+      "max_lat_bias": 0.375,
+      "fixed_points": [],
+      "opposite_fixed_points": [
+        2,
+        7
+      ],
+      "max_ddt_entry_count": 1,
+      "perm_bijective": true,
+      "perm_min_nibble_fanout": 4,
+      "multi_round_ddt_bound": 0.0625,
+      "multi_round_lat_bound": 0.158203125,
+      "sac": {
+        "mean_flip_ratio": 0.486572265625,
+        "max_abs_deviation": 0.140625,
+        "mean_abs_deviation": 0.03717041015625
+      }
+    },
+    "vulnerabilities": [
+      {
+        "id": "HIGH_DIFFERENTIAL_UNIFORMITY",
+        "severity": "HIGH",
+        "metric": "max_ddt_count",
+        "observed": 8,
+        "threshold": 4,
+        "description": "Max non-trivial DDT count is 8/16 (p=0.500), exceeding optimal 4-bit bound 4/16.",
+        "recommendation": "Synthesize an optimal 4-bit S-box with differential uniformity 4."
+      },
+      {
+        "id": "HIGH_LINEAR_BIAS",
+        "severity": "HIGH",
+        "metric": "max_lat_bias_count",
+        "observed": 6,
+        "threshold": 4,
+        "description": "Max non-trivial |LAT| bias is 6/16 (|eps|=0.375), exceeding optimal 4-bit bound 4/16.",
+        "recommendation": "Synthesize an optimal 4-bit S-box with max |LAT| bias 4."
+      },
+      {
+        "id": "SBOX_FIXED_OR_OPPOSITE_POINTS",
+        "severity": "MEDIUM",
+        "metric": "fixed_and_opposite_points",
+        "observed": 2,
+        "threshold": 0,
+        "description": "S-box has 0 fixed point(s) and 2 opposite-fixed point(s).",
+        "recommendation": "Eliminate all x where S(x) == x or S(x) == ~x."
+      },
+      {
+        "id": "INSUFFICIENT_ROUND_SECURITY",
+        "severity": "HIGH",
+        "metric": "max_ddt_prob_bound",
+        "observed": 0.0625,
+        "threshold": 0.01,
+        "description": "At 4 round(s), upper differential bound is 0.0625 (target <= 0.01 with at least 4 rounds).",
+        "recommendation": "Harden S-box and increase round count until differential bound <= 0.01."
+      }
+    ]
+  },
+  "after": {
+    "passed": true,
+    "vulnerability_count": 0,
+    "config": {
+      "rounds": 6,
+      "sbox": [
+        5,
+        13,
+        8,
+        11,
+        14,
+        7,
+        12,
+        6,
+        10,
+        0,
+        9,
+        15,
+        4,
+        1,
+        2,
+        3
+      ],
+      "perm": [
+        0,
+        4,
+        8,
+        12,
+        1,
+        5,
+        9,
+        13,
+        2,
+        6,
+        10,
+        14,
+        3,
+        7,
+        11,
+        15
+      ]
+    },
+    "metrics": {
+      "is_bijective": true,
+      "max_ddt_count": 4,
+      "max_ddt_probability": 0.25,
+      "max_lat_bias_count": 4,
+      "max_lat_bias": 0.25,
+      "fixed_points": [],
+      "opposite_fixed_points": [],
+      "max_ddt_entry_count": 15,
+      "perm_bijective": true,
+      "perm_min_nibble_fanout": 4,
+      "multi_round_ddt_bound": 0.000244140625,
+      "multi_round_lat_bound": 0.0078125,
+      "sac": {
+        "mean_flip_ratio": 0.478668212890625,
+        "max_abs_deviation": 0.1328125,
+        "mean_abs_deviation": 0.038909912109375
+      }
+    },
+    "vulnerabilities": []
+  },
+  "applied_fixes": [
+    "Replaced weak S-box with synthesized optimal 4-bit S-box (max DDT=4, max |LAT|=4, 0 fixed/opposite-fixed points).",
+    "Increased round count to 5 to satisfy avalanche/bound thresholds.",
+    "Increased round count to 6 to satisfy avalanche/bound thresholds."
+  ],
+  "round_trip_verified": true,
+  "all_vulnerabilities_resolved": true,
+  "timing": {
+    "total_seconds": 0.5679032999905758
+  }
+}
